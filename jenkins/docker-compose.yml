@@ -1,0 +1,15 @@
+name: devops-jenkins
+
+services:
+  jenkins:
+    build: .
+    container_name: jenkins
+    user: root   # needed for the Docker socket (local lab use only)
+    ports:
+      - "8080:8080"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+
+volumes:
+  jenkins_home:

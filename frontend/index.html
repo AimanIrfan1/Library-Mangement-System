@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login" class="login" hidden>
+    <form id="loginForm" class="panel">
+      <h1>Smart Library</h1>
+      <p class="muted">Management System - Admin Login</p>
+      <input name="username" placeholder="Username" required>
+      <input name="password" type="password" placeholder="Password" required>
+      <button>Log in</button>
+    </form>
+  </section>
+
+  <div id="app" class="app" hidden>
+    <aside>
+      <h2>Smart Library</h2>
+      <span class="version">Version 1</span>
+      <nav>
+        <button data-page="dashboard">Dashboard</button>
+        <button data-page="books">Books</button>
+        <button data-page="members">Members</button>
+        <button data-page="loans">Issue / Return</button>
+      </nav>
+      <button id="logout">Log out</button>
+    </aside>
+
+    <main>
+      <section id="dashboard" class="page">
+        <h1>Dashboard</h1>
+        <div id="cards" class="cards"></div>
+        <div class="panel">
+          <h3>Copies by category</h3>
+          <div id="chart"></div>
+        </div>
+      </section>
+
+      <section id="books" class="page">
+        <h1>Books</h1>
+        <form id="bookForm" class="panel row">
+          <input name="title" placeholder="Title" required>
+          <input name="author" placeholder="Author" required>
+          <input name="category" placeholder="Category" required>
+          <input name="copies" type="number" min="1" max="1000" placeholder="Copies" required>
+          <button>Add book</button>
+        </form>
+        <input id="search" placeholder="Search by title, author or category">
+        <div class="panel table"><table>
+          <thead><tr><th>Title</th><th>Author</th><th>Category</th><th>Available</th><th></th></tr></thead>
+          <tbody id="bookRows"></tbody>
+        </table></div>
+      </section>
+
+      <section id="members" class="page">
+        <h1>Members</h1>
+        <form id="memberForm" class="panel row">
+          <input name="name" placeholder="Name" required>
+          <input name="roll_no" placeholder="Roll number" required>
+          <input name="department" placeholder="Department" required>
+          <button>Add member</button>
+        </form>
+        <div class="panel table"><table>
+          <thead><tr><th>Name</th><th>Roll No</th><th>Department</th></tr></thead>
+          <tbody id="memberRows"></tbody>
+        </table></div>
+      </section>
+
+      <section id="loans" class="page">
+        <h1>Issue / Return</h1>
+        <form id="loanForm" class="panel row">
+          <select name="book_id" required></select>
+          <select name="member_id" required></select>
+          <input name="issued_on" type="date" title="Issue date (empty = today)">
+          <input name="days" type="number" min="1" max="14" placeholder="Days (1-14)">
+          <button>Issue book</button>
+        </form>
+        <div class="panel table"><table>
+          <thead><tr><th>Book</th><th>Member</th><th>Issued</th><th>Due</th><th>Status</th><th>Fine (Rs)</th><th></th></tr></thead>
+          <tbody id="loanRows"></tbody>
+        </table></div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
